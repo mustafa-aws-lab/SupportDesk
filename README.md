@@ -14,6 +14,22 @@ Download [index.html](https://github.com/mustafa-aws-lab/SupportDesk/raw/refs/he
 2. Run checks in the simulated workstation. Record your observations and the reason for your next action.
 3. Save the ticket, reopen it and select **Export saved case (.md)**. The Markdown file distinguishes sample events from practice entries.
 
+## Worked example for ticket #1048
+
+This example comes from an automated run of the simulator using fictional data. The gateway responded, but the workstation’s configured DNS server timed out. The approved server resolved the portal, which narrowed the fault to the workstation’s DNS settings.
+
+```text
+GET https://portal.lab.test → name resolution failed
+IP 10.20.0.18/24 · Gateway 10.20.0.1 · DNS 10.20.0.99
+ping 10.20.0.1 → 4 replies, 0% loss
+nslookup portal.lab.test → timeout via 10.20.0.99
+nslookup portal.lab.test 10.20.0.53 → 10.20.0.80
+DNS changed to 10.20.0.53 on the lab workstation
+GET https://portal.lab.test → 200 OK · Payroll sign-in loaded
+```
+
+**Update to Maya** — I corrected the network setting that was preventing your computer from finding the payroll site. The sign-in page now opens. Please try again and let me know if you still have trouble.
+
 ## What to look for
 
 | Skill | Evidence in the lab |
@@ -38,9 +54,9 @@ Run `node test.cjs` with Node.js 22 from the repository root. The tests simulate
 
 ### Practice queue
 
-<img width="1265" height="1271" alt="clipboard" src="https://github.com/user-attachments/assets/613b355d-9d40-4eaa-a2da-5c9425294db2" />
+<img width="1265" height="1271" alt="SupportDesk queue showing eight fictional tickets and their priorities" src="https://github.com/user-attachments/assets/613b355d-9d40-4eaa-a2da-5c9425294db2" />
 
 
 ### DNS investigation in the simulator
 
-<img width="1265" height="712" alt="clipboard" src="https://github.com/user-attachments/assets/b903cdef-811c-4d64-b3eb-a8e1e4a84be7" />
+<img width="1265" height="712" alt="Simulated workstation showing the DNS investigation for ticket 1048" src="https://github.com/user-attachments/assets/b903cdef-811c-4d64-b3eb-a8e1e4a84be7" />
