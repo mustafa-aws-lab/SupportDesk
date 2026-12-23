@@ -1,5 +1,7 @@
 # SupportDesk | IT help desk lab
 
+**[Open the live demo](https://mustafa-aws-lab.github.io/SupportDesk/)** · No setup required.
+
 A hands-on portfolio project for practicing first-line IT support. Eight fictional tickets cover connectivity, account access, hardware, software, Linux storage and incident escalation. One interactive workstation lets you reproduce a DNS fault and collect evidence for a case report.
 
 **[Download the lab](https://github.com/mustafa-aws-lab/SupportDesk/raw/refs/heads/main/index.html)** · [Read the case studies](CASES.md) · [Run the practice exercises](LABS.md)
@@ -30,3 +32,15 @@ This is a personal simulation with scripted diagnostics. It has no authenticatio
 ## Tests
 
 Run `node test.cjs` with Node.js 22 from the repository root. The tests simulate form input and storage fallback, exercise the diagnostic workflow and check the report text. To check IndexedDB manually, save a note, close and reopen the app and confirm the note appears in the history.
+
+
+## Screenshots
+
+### Practice queue
+
+<img width="1265" height="1271" alt="clipboard" src="https://github.com/user-attachments/assets/613b355d-9d40-4eaa-a2da-5c9425294db2" />
+
+
+### DNS investigation in the simulator
+
+<img width="1265" height="712" alt="clipboard" src="https://github.com/user-attachments/assets/b903cdef-811c-4d64-b3eb-a8e1e4a84be7" />
