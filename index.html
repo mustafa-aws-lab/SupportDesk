@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SupportDesk • Ticket queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#182039;font:16px system-ui,sans-serif}header,nav,.bar,.row{display:flex;align-items:center;gap:12px}header{background:white;border-bottom:1px solid #e2e5ef;padding:17px 5%}header strong{font-size:20px;letter-spacing:-.8px}svg{background:#5344d7;color:white;padding:7px;border-radius:10px;width:36px;height:36px}small,.sub,time{color:#626e84;font-size:13px}.push{margin-left:auto}main{width:90%;max-width:1260px;margin:40px auto}h1{font-size:30px;letter-spacing:-1.2px;margin:0 0 5px}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dfe3ed;border-radius:9px;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover{background:#f2f1ff}.primary{background:#5344d7;color:white;border:0;font-weight:600}.primary:hover{background:#4335bd}nav{margin:26px 0}nav button{flex:1;text-align:left;font-weight:500;color:#58617b;padding:16px 20px}nav b{display:block;color:#182039;font-size:27px;margin-top:5px}nav button.active{border-color:#6557e6;background:#efeeff;color:#4839bb}section,dialog{background:white;border-radius:15px;border:1px solid #e0e4ee;box-shadow:0 3px 10px #18203904}section{overflow:hidden}.bar{padding:18px}.bar input{width:340px;max-width:60%}.row{display:grid;grid-template-columns:85px 3fr 1fr 1fr 1fr 16px;width:100%;text-align:left;padding:18px 22px;border:0;border-top:1px solid #edf0f6;border-radius:0}.head{font-size:14px;color:#656f83;background:#f9fafe;font-weight:600}.subject{font-weight:600;overflow-wrap:anywhere}.subject small{display:block;margin-top:4px;font-weight:400}.badge{border-radius:7px;padding:5px 9px;font-size:14px;justify-self:start;font-weight:600;background:#eff2ff;color:#4752b8}.Resolved{color:#10785e;background:#e0f6ed}.progress{color:#995900;background:#fff2d9}.Critical{color:#bf264a}.High{color:#aa5108}.Normal,.Low{color:#55667c}.foot{padding:16px 22px;border-top:1px solid #edf0f6}dialog{width:min(520px,95%);padding:26px;color:inherit;overflow-wrap:anywhere}dialog::backdrop{background:#12173370}h2{margin:0;font-size:21px}label{display:block;font-weight:600;margin:16px 0}label>*{display:block;width:100%;margin-top:6px;font-weight:400}textarea{resize:vertical;min-height:88px}p{line-height:1.6;white-space:pre-wrap}article{border-left:3px solid #dcd8ff;padding-left:12px;margin:15px 0}article p{margin:3px 0}footer{margin-top:18px}#error{color:#ab2940}
+@media(max-width:780px){main{margin:23px auto}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}nav button{padding:10px 14px}nav b{float:right;font-size:16px;margin:0}.row{grid-template-columns:auto 1fr auto;padding:15px;gap:8px}.subject{grid-column:1/-1;grid-row:1}.head,.category,.arrow{display:none}.bar{padding:12px}.bar input{flex:1}.bar select{max-width:46%}h1{font-size:23px}.primary{white-space:nowrap}header small{font-size:12px}}
+
+body{background:#f3f6fa;color:#14273b}
+header{background:#102639;color:#fff;border:none}
+header small{color:#bdd9e0}
+svg,.primary{background:#087669}
+.primary:hover{background:#065e54}
+nav button.active{background:#e2f6ef;border-color:#169780;color:#056052}
+nav button{border-radius:13px}
+nav b{font-size:30px}
+.row:hover:not(.head){background:#f0faf8}
+dialog{width:min(680px,96%);max-height:92dvh}
+aside{background:#e2f4f0;color:#12483f;padding:16px 20px;margin-top:24px;border-radius:13px;display:flex;align-items:center;gap:12px}
+aside button{white-space:nowrap;margin-left:auto;color:#06665c;font-weight:600}
+aside p{margin:2px 0;font-size:14px}
+pre{background:#102639;color:#b5f6da;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;font-size:14px}
+details{margin:12px 0;padding:10px;background:#f5f8fb;border-radius:10px}
+summary{cursor:pointer;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions button{font-size:14px}
+#storage{color:#a9eadc;font-size:14px}
+#feedback{color:#a52233}
+@media(max-width:780px){aside{display:block}aside button{margin-top:8px}nav b{font-size:16px}header small{display:none}dialog{padding:16px}.bar{flex-wrap:wrap}.actions button{font-size:13px}nav button{font-size:14px}}
+</style>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15v-4a9 9 0 0 1 18 0v6q0 5-9 5M3 11h4v7H5q-2 0-2-3M21 11h-4v7h4"/></svg><strong>SupportDesk</strong><small class="push">IT support lab</small><span id="storage">Loading…</span></header>
+<main><div class="bar" style="padding:0"><div><h1>Ticket queue</h1><div class="sub">Mustafa’s practice workspace</div></div><button class="primary push" disabled id="create">＋ New ticket</button></div>
+<aside><div><strong>First lab · The intranet is down for one user</strong><p>Run simulated checks, diagnose the fault and export a case study.</p></div><button disabled id="lab">Open #1048 →</button></aside>
+<nav aria-label="Filter by status"></nav>
+<section><div class="bar"><input type="search" id="search" placeholder="Search tickets or requesters" aria-label="Search tickets"><select id="filter" class="push" aria-label="Priority"><option value="">All priorities</option></select></div>
+<div class="row head"><span>Ticket</span><span>Subject / Requester</span><span>Category</span><span>Priority</span><span>Status</span></div>
+<div id="list"></div><div class="foot sub" aria-live="polite" id="count"></div></section>
+<footer class="sub">Fictional cases only · Changes stay in this browser. Keep passwords and personal data out of tickets.</footer><p id="error" role="alert"></p></main>
+<dialog aria-label="Ticket details"><form id="editor"></form></dialog>
+<script>
+const $ = selector => document.querySelector(selector)
+const statuses = ['Open','In progress','Resolved']
+const priorities = ['Critical','High','Normal','Low']
+const categories = ['Network','Security','Access','Software','Hardware','Linux']
+const seed = [
+ ['Office internet outage','Amina · Operations','Network','Critical','Open','All 50 employees lost internet access at 09:10. Both wired and wireless connections are affected.'],
+ ['Suspicious file changes on laptop','Omar · Finance','Security','Critical','In progress','A user reports renamed files and a ransom note.','Escalated to incident response. Waiting for confirmation of device isolation.'],
+ ['Unable to join meeting room Wi-Fi','Sara · Executive office','Network','High','Open','One laptop cannot join the wireless network before a client call. Other attendees are connected.'],
+ ['Locked out of employee portal','Ali · HR','Access','High','Open','The requester forgot their password and needs access for payroll. Identity verification is pending.'],
+ ['Install office productivity suite','Hina · Sales','Software','Low','Open','New starter needs the approved spreadsheet and presentation tools by Friday.'],
+ ['Ubuntu workstation low on disk space','Zain · Design','Linux','Normal','In progress','Updates failed due to insufficient space.','Checked free space with df -h. Root partition is 98% full. Next step is to identify large directories.'],
+ ['External display has no signal','Noor · Marketing','Hardware','Normal','Resolved','The second monitor is blank after a desk move.','Reseated the HDMI cable and selected the correct input. Noor confirmed both displays work.']
+].map(([title,user,category,priority,status,body,note],i)=>({id:1047-i,title,user,category,priority,status,body,history:[{action:'Opened',note:''},...note?[{action:status,note}]:[]]}))
+seed.unshift({id:1048,title:'Intranet unavailable on one workstation',user:'Maya · Accounts',category:'Network',priority:'High',status:'Open',body:'Maya cannot open portal.lab.test before a payroll deadline. A colleague can open it. The approved DNS server is 10.20.0.53. Investigate using the simulated workstation.',history:[{action:'Opened',note:''}]})
+let tickets=[], view='All tickets', db, fallback=false
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const options=(items,current)=>items.map(x=>'<option '+(x===current?'selected':'')+'>'+x+'</option>').join('')
+const modal=$('dialog'), editor=$('#editor')
+$('#filter').insertAdjacentHTML('beforeend',options(priorities))
+function render(){
+ $('nav').innerHTML=[ 'All tickets',...statuses ].map(s=>`<button aria-pressed="${view===s}" class="${view===s?'active':''}" data-view="${s}">${s}<b>${tickets.filter(t=>s==='All tickets'||t.status===s).length}</b></button>`).join('')
+ const query=$('#search').value.trim().toLowerCase()
+ const priority=$('#filter').value
+ const rows=tickets.filter(t=>(view==='All tickets'||t.status===view)&&(!priority||t.priority===priority)&&['#'+t.id,t.title,t.user,t.category,t.body].join(' ').toLowerCase().includes(query))
+ $('#list').innerHTML=rows.map(t=>`<button class="row" data-id="${t.id}"><small>#${t.id}</small><span class="subject">${esc(t.title)}<small>${esc(t.user)}</small></span><span class="category sub">${esc(t.category)}</span><span class="${t.priority}">● ${t.priority}</span><span class="badge ${t.status}">${t.status}</span><span class="arrow">›</span></button>`).join('')
+ $('#count').textContent=rows.length?rows.length+' of '+tickets.length+' tickets':'No tickets match. Try another search or filter.'
+}
+function openTicket(t){
+ const lab=t?.id===1048
+ const evidence=[...(t?.checks||[])]
+ let fixed=!!t?.fixed
+ editor.innerHTML=(t?`<small>#${t.id} · ${t.category}</small><h2>${esc(t.title)}</h2><small>${esc(t.user)}</small><p>${esc(t.body)}</p>
+ ${lab?'<details open><summary>Simulated workstation</summary><p class="sub">Actions affect this fictional PC only. Save changes to keep the log.</p><div class="actions" id="checks"></div><pre id="output"></pre></details>':''}
+ <h3>Activity</h3>${t.history.map(h=>`<article><strong>${esc(h.action)}</strong> <time>${esc(h.date||'Sample case')}</time><p>${esc(h.note)}</p>${h.verify?"<p>Verification · "+esc(h.verify)+"</p>":""}</article>`).join('')}
+ <label>Status<select name="status">${options(statuses,t.status)}</select></label>`:
+ `<h2>New ticket</h2><label>Subject<input name="title" required maxlength="120"></label><label>Requester<input name="user" required maxlength="70"></label><label>Category<select name="category">${options(categories)}</select></label>`)+
+ `<label>Priority<select name="priority">${options(priorities,t?.priority||'Normal')}</select></label>
+ <label>${t?'Findings, action or handoff':'Issue description'}<textarea name="note" maxlength="2000" ${t?'':'required'}></textarea></label>
+ ${t?'<label>Verification <small>Required when resolving</small><textarea name="verify" maxlength="1000" placeholder="What did you retest? What changed?"></textarea></label><button type="button" id="export">Export saved case (.md)</button><p class="sub">Save your edits first. Review the file for private details before sharing.</p>':''}
+ <p id="feedback" role="alert"></p>
+ <div class="bar" style="padding:0"><button type="button" id="cancel">Cancel</button><button class="primary push">${t?'Save changes':'Create ticket'}</button></div>`
+ if(t)$('#export').onclick=()=>download(t)
+ if(lab){
+  const panel=$('#checks')
+  const show=()=>$('#output').textContent=evidence.join('\n')||'Choose a check to begin.'
+  panel.innerHTML=commands.map((c,i)=>`<button type="button" data-index="${i}">${c}</button>`).join('')
+  panel.onclick=e=>{
+   const index=e.target.dataset.index
+   if(index===undefined)return
+   const result=simulate(Number(index),fixed,evidence)
+   fixed=result.fixed
+   evidence.push(result.log)
+   show()
+  }
+  show()
+ }
+ $('#cancel').onclick=()=>modal.close()
+ editor.oninput=e=>e.target.setCustomValidity('')
+ editor.onsubmit=async e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(editor))
+  for(const k in data)data[k]=data[k].trim()
+  for(const k of t?['note']:['title','user','note']){
+   if(!data[k]&&(!t||data.status==='Resolved'&&t.status!=='Resolved')){
+    const field=editor.elements[k]
+    field.setCustomValidity(t?'Describe the fix and how you verified it.':'Enter a value.')
+    field.reportValidity()
+    return
+   }
+  }
+  const fail=message=>$('#feedback').textContent=message
+  if(t&&data.status==='Resolved'&&t.status!=='Resolved'){
+   if(!data.verify)return fail('Record the verification result before closing.')
+   if(lab&&!evidence.includes(success))return fail('Run the portal test after correcting the fault.')
+  }
+  const next=structuredClone(tickets)
+  const original=t
+  if(t)t=next.find(row=>row.id===t.id)
+  const date=new Date().toLocaleString()
+  if(t){
+   const changes=[]
+   if(t.status!==data.status)changes.push(t.status+' → '+data.status)
+   if(t.priority!==data.priority)changes.push(t.priority+' → '+data.priority)
+   if(changes.length||data.note||data.verify)t.history.push({action:changes.join(' · ')||'Work note',date,note:data.note,verify:data.verify})
+   if(lab)Object.assign(t,{fixed,checks:evidence})
+   t.status=data.status
+   t.priority=data.priority
+  }else{
+   const {note,...details}=data
+   next.unshift({...details,id:Math.max(...tickets.map(x=>x.id))+1,status:'Open',body:note,history:[{action:'Opened',date,note:''}]})
+   view='All tickets'
+   $('#filter').value=$('#search').value=''
+  }
+  const save=editor.querySelector('.primary')
+  save.disabled=true
+  try {await persist(next)} catch {
+   t=original
+   save.disabled=false
+   return fail('Save failed. Copy your notes before reloading.')
+  }
+  tickets=next
+  modal.close()
+  render()
+ }
+ modal.showModal()
+ modal.scrollTop=0
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.view;render()}}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b)openTicket(tickets.find(t=>t.id===Number(b.dataset.id)))}
+$('#create').onclick=()=>openTicket()
+$('#search').oninput=$('#filter').onchange=render
+
+const commands=['Check IP settings','Ping gateway','Look up portal','Query approved DNS','Apply approved DNS','Test portal']
+const success='GET https://portal.lab.test → 200 OK · Payroll sign-in loaded'
+function simulate(i,fixed,log){
+ const server=fixed?'10.20.0.53':'10.20.0.99'
+ const results=[
+  'IP 10.20.0.18/24 · Gateway 10.20.0.1 · DNS '+server,
+  'ping 10.20.0.1 → 4 replies, 0% loss',
+  'nslookup portal.lab.test → '+(fixed?'10.20.0.80':'timeout via '+server),
+  'nslookup portal.lab.test 10.20.0.53 → 10.20.0.80',
+  'DNS changed to 10.20.0.53 on the lab workstation',
+  fixed?success:'GET https://portal.lab.test → name resolution failed'
+ ]
+ if(i===4){
+  if(fixed)return {fixed,log:'Approved DNS already configured.'}
+  if(![0,2,3].every(n=>log.includes(results[n])))return {fixed,log:'Before changing settings, compare current settings and both DNS lookup results.'}
+  fixed=true
+ }
+ return {fixed,log:results[i]}
+}
+function report(t){
+ const quote=s=>String(s).split(/\r?\n/).map(line=>'    '+line).join('\n')
+ const items=t.history.map(h=>'### '+(h.date?'Practice entry · '+h.date:'Sample entry')+'\n\n'+quote([h.action,h.note,h.verify&&'Verification: '+h.verify].filter(Boolean).join('\n'))).join('\n\n')
+ return ['# SupportDesk · Case '+t.id,'Fictional IT support simulation · '+t.category+' · '+t.priority+' · '+t.status,quote(t.title+'\n'+t.body),...(t.checks?.length?['## Simulated diagnostic log',quote(t.checks.join('\n'))]:[]),'## Ticket history',items].join('\n\n')+'\n'
+}
+function download(t){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([report(t)],{type:'text/markdown'}))
+ link.download='case-'+t.id+'.md'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+function transaction(mode,rows){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('tickets',mode)
+  const store=tx.objectStore('tickets')
+  const read=rows?null:store.getAll()
+  if(rows)for(const t of rows)store.put(t)
+  tx.oncomplete=()=>resolve(read?.result)
+  tx.onabort=()=>reject(tx.error)
+ })
+}
+const cacheKey='supportdesk.queue.v2'
+async function persist(rows){
+ if(db)await transaction('readwrite',rows)
+ else if(fallback)localStorage.setItem(cacheKey,JSON.stringify(rows))
+}
+async function start(){
+ let saved
+ try{
+  db=await new Promise((resolve,reject)=>{
+   const req=indexedDB.open('SupportDeskPractice',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('tickets',{keyPath:'id'})
+   req.onsuccess=()=>resolve(req.result)
+   req.onerror=()=>reject(req.error)
+  })
+  saved=await transaction('readonly')
+  $('#storage').textContent='● IndexedDB'
+ }catch{
+  db=null
+  try{
+   saved=JSON.parse(localStorage.getItem(cacheKey))
+   localStorage.setItem(cacheKey,JSON.stringify(saved||seed))
+   fallback=true
+   $('#storage').textContent='Local storage'
+  }catch{
+   $('#storage').textContent='Session only'
+   $('#error').textContent='Storage blocked. Export your case before leaving.'
+  }
+ }
+ tickets=saved?.length?saved.sort((a,b)=>b.id-a.id):structuredClone(seed)
+ $('#create').disabled=$('#lab').disabled=false
+ $('#lab').onclick=()=>openTicket(tickets.find(t=>t.id===1048))
+ render()
+}
+start()
+</script></html>
